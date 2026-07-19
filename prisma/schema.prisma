@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model JobSearch {
+  id             String   @id @default(uuid())
+  query          String
+  filters        Json
+  results        Json
+  createdAt      DateTime @default(now())
+  applicationIds String[]
+}
+
+model Application {
+  id               String   @id @default(uuid())
+  jobTitle         String
+  company          String
+  location         String?
+  status           String
+  notes            String?
+  resumeVersion    String?
+  coverLetter      String?
+  applicationUrl   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  confirmationRequired Boolean @default(true)
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model ResumeVersion {
+  id        String   @id @default(uuid())
+  version   String
+  content   String
+  createdAt DateTime @default(now())
+}
